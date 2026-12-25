@@ -31,14 +31,17 @@ export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
     <section className={s.hero} aria-label="夜の通りを駆け抜け、明かりのついた家に飛び込む映像">
       <video
         ref={video}
-        src="/lp/film.mp4"
         poster="/lp/film-poster.webp"
         muted
         loop
         playsInline
         preload="auto"
         aria-hidden
-      />
+      >
+        {/* スマホには中央だけを縦長に切り出した軽い版を渡す */}
+        <source src="/lp/film-sp.mp4" type="video/mp4" media="(max-width: 760px)" />
+        <source src="/lp/film.mp4" type="video/mp4" />
+      </video>
       <button
         type="button"
         className={s.playButton}
