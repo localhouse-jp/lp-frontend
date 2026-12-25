@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { CUTAWAY_ROOMS, ROOMS } from "@/lib/site"
+import { Cats } from "./cats"
 import s from "./lp.module.css"
 import { Reveal } from "./reveal"
 
@@ -51,6 +52,7 @@ function Cutaway() {
             />
           </button>
         ))}
+        <Cats lit={{ mokumoku: lit[0], ldk: lit[4], tatami: lit[5] }} />
       </div>
     </Reveal>
   )

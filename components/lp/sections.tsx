@@ -14,26 +14,6 @@ export function Motto() {
   )
 }
 
-// 同じ家を、夜・朝・昼・夕の4枚で斜めに割って見せる
-const DAY_SLICES = [
-  { time: "night", polygon: "0% 0, 29% 0, 23% 100%, 0% 100%" },
-  { time: "dawn", polygon: "29.3% 0, 54% 0, 48% 100%, 23.3% 100%" },
-  { time: "day", polygon: "54.3% 0, 79% 0, 73% 100%, 48.3% 100%" },
-  { time: "dusk", polygon: "79.3% 0, 100% 0, 100% 100%, 73.3% 100%" },
-]
-
-export function AroundTheClock() {
-  return (
-    <section className={s.day} aria-label="24時間365日、窓の明かりが消えない家">
-      {DAY_SLICES.map(({ time, polygon }) => (
-        <div key={time} className={s.daySlice} style={{ clipPath: `polygon(${polygon})` }}>
-          <img src={`/lp/house-${time}.webp`} alt="" className={s.cover} loading="lazy" />
-        </div>
-      ))}
-    </section>
-  )
-}
-
 export function Sponsors() {
   return (
     <section id="sponsors" className={s.sponsors}>

@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { fetchAllPosts, type Posts } from "@/lib/blog"
+import { AroundTheClock } from "./around-the-clock"
 import { Hero } from "./hero"
 import { Members } from "./members"
 import { News } from "./news"
 import { Opening, openingDelay } from "./opening"
-import { Access, AroundTheClock, Door, Faq, Motto, Sponsors } from "./sections"
+import { Access, Door, Faq, Motto, Sponsors } from "./sections"
 import { Shell } from "./shell"
 import { Space } from "./space"
 import { Works } from "./works"
