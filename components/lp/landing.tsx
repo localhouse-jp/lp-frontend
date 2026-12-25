@@ -7,7 +7,7 @@ import { Hero } from "./hero"
 import { Members } from "./members"
 import { News } from "./news"
 import { Opening, openingDelay } from "./opening"
-import { Access, Door, Faq, Motto, Sponsors } from "./sections"
+import { Access, Door, Faq, Sponsors } from "./sections"
 import { Shell } from "./shell"
 import { Space } from "./space"
 import { Works } from "./works"
@@ -56,7 +56,6 @@ export function Landing({ initialPosts }: { initialPosts: Posts }) {
         <main>
           <h1 className="sr-only">LOCALHOUSE ローカルハウス IT系学生コミュニティ</h1>
           <Hero playing={playing} onToggle={toggle} onBlocked={stop} />
-          <Motto />
           <Space />
           <Works posts={posts.projects} loading={loading} />
           <AroundTheClock />

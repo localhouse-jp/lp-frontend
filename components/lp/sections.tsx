@@ -3,17 +3,6 @@ import { Arrow } from "./icons"
 import s from "./lp.module.css"
 import { Reveal } from "./reveal"
 
-export function Motto() {
-  return (
-    <section className={s.motto}>
-      <Reveal as="p" effect="wipe">
-        <span>自分たちの課題は、</span>
-        <span>自分たちの手で解決する。</span>
-      </Reveal>
-    </section>
-  )
-}
-
 export function Sponsors() {
   return (
     <section id="sponsors" className={s.sponsors}>

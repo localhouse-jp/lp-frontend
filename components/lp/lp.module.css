@@ -237,27 +237,6 @@
 .daySlice[aria-pressed="true"] img {
   transform: scale(1.035);
 }
-.motto {
-  position: relative;
-  z-index: 2;
-  margin: -96px 0 0 34%;
-  padding: 72px 40px 76px 56px;
-  background: #b3200f;
-  color: #fff;
-}
-.motto p {
-  position: relative;
-  z-index: 2;
-  font-size: min(64px, 4.4vw);
-  line-height: 1.35;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-.motto p span {
-  display: block;
-  width: max-content;
-  max-width: 100%;
-}
 .space {
   position: relative;
   padding: 88px 0 0;
@@ -1199,17 +1178,11 @@ a.supporter:hover {
   }
 }
 @media (max-width: 1100px) {
-  .motto {
-    margin-left: 20%;
-  }
   .nav {
     display: none;
   }
   .menu {
     display: block;
-  }
-  .motto p {
-    font-size: 5vw;
   }
   .faq h2 {
     font-size: 4.6vw;
@@ -1244,13 +1217,6 @@ a.supporter:hover {
     top: calc(100svh - 72px);
     width: 48px;
     height: 48px;
-  }
-  .motto {
-    margin: -40px 0 0 20px;
-    padding: 44px 20px 48px 24px;
-  }
-  .motto p {
-    font-size: min(6.6vw, 30px);
   }
   .day {
     height: 300px;
