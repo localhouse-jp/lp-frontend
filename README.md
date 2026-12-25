@@ -10,10 +10,9 @@ This is the official landing page for LOCALHOUSE, a 24/7 open community space fo
 
 ### Features
 
-- **Bilingual Support**: Japanese and English language toggle
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
 - **Modern UI Components**: Built with Radix UI and custom components
-- **Smooth Animations**: Framer Motion for enhanced user experience
+- **Smooth Animations**: Opening, scroll and video animations built with plain CSS, respecting reduced-motion settings
 - **SEO Optimized**: Next.js App Router with proper metadata and structured data
 - **Analytics Integration**: Google Analytics and Google Tag Manager support
 
@@ -125,10 +124,9 @@ This project is proprietary software owned by LOCALHOUSE. All rights reserved.
 
 ### 特徴
 
-- **多言語対応**: 日本語と英語の切り替え機能
 - **レスポンシブデザイン**: Tailwind CSSを使用したモバイルファースト設計
 - **モダンUIコンポーネント**: Radix UIとカスタムコンポーネントで構築
-- **スムーズなアニメーション**: Framer Motionによる優れたユーザー体験
+- **スムーズなアニメーション**: 開いた直後・スクロール・映像の動き(CSSで実装、「視差効果を減らす」設定に対応)
 - **SEO最適化**: Next.js App Routerによる適切なメタデータと構造化データ
 - **アナリティクス統合**: Google AnalyticsとGoogle Tag Managerサポート
 

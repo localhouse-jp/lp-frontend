@@ -1,9 +1,12 @@
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import type { Metadata } from 'next';
+import { IBM_Plex_Sans_JP } from 'next/font/google';
 import Head from "next/head";
 import Script from "next/script";
 import { ReactNode } from "react";
 import './globals.css';
+
+const plex = IBM_Plex_Sans_JP({ weight: ['400', '500', '600', '700'], preload: false, display: 'swap' });
 
 export const metadata: Metadata = {
   title: "LOCALHOUSE ローカルハウス | IT系学生コミュニティ",
@@ -16,7 +19,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
       <Script
         id="ldjson"
         type="application/ld+json"
@@ -58,7 +61,7 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </Head>
       <body
-        className={`antialiased`}
+        className={`${plex.className} antialiased`}
       >
         <GoogleTagManager gtmId={"GTM-PWK8KZ9P"} />
         <GoogleAnalytics />
