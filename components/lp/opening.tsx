@@ -1,22 +1,25 @@
 "use client"
 
 import { useEffect } from "react"
-import { LOGO_LEFT, LOGO_PANES, LOGO_RIGHT } from "./icons"
+import { LOGO_LEFT, LOGO_RIGHT } from "./icons"
 import s from "./lp.module.css"
 
 const OPENING_KEY = "lh-opened"
-// 扉が開き始めるまでの時間(ミリ秒)。CSS の openingLeft / openingRight と合わせる
-const DOOR_DELAY = 1050
+// ロゴの窓に明かりがつき、中の映像が走り出すまでの時間(ミリ秒)
+const START_DELAY = 450
+// 明かりがつく順番(左上・右上・左下・右下)
+const PANE_DELAYS = [0.08, 0.15, 0.29, 0.22]
 
 // 同じタブで2回目以降は、描画される前に飛ばす
 const skipScript = `try{if(sessionStorage.getItem("${OPENING_KEY}"))document.documentElement.dataset.opened="1"}catch(e){}`
 
-// 扉が開き始めるまでの残り時間。扉を出さないときは 0
+// 映像を始めるまでの残り時間。開く動きを出さないときは 0
 export function openingDelay() {
-  return document.documentElement.dataset.opened ? 0 : Math.max(0, DOOR_DELAY - performance.now())
+  return document.documentElement.dataset.opened ? 0 : Math.max(0, START_DELAY - performance.now())
 }
 
-// ロゴの窓に明かりがつき、赤い扉が左右に開く。動きはすべてCSSなので、読み込み中でも止まらない
+// ロゴの窓に明かりがつくと、窓の向こうで映像が走っていて、窓がそのまま画面いっぱいに広がる。
+// 窓は、暗い板を上下左右と十字に並べた隙間。動きはすべてCSSなので、読み込み中でも止まらない
 export function Opening() {
   useEffect(() => {
     try {
@@ -30,21 +33,29 @@ export function Opening() {
     <>
       <script dangerouslySetInnerHTML={{ __html: skipScript }} />
       <div className={s.opening} aria-hidden="true">
+        {PANE_DELAYS.map((delay, index) => (
+          <div
+            key={delay}
+            className={s.openingPane}
+            style={{
+              left: index % 2 ? "50%" : "calc(50% - var(--u) * 80)",
+              top: `calc(50% - var(--u) * ${index < 2 ? 195.5 : 115.5})`,
+              animationDelay: `${delay}s`,
+            }}
+          />
+        ))}
+        <div className={s.openingBarX} />
+        <div className={s.openingBarY} />
+        <div className={s.openingTop} />
+        <div className={s.openingBottom} />
         <div className={s.openingLeft}>
-          <svg viewBox="0 0 518 402" fill="currentColor">
+          <svg viewBox="0 0 181 402" fill="currentColor">
             <path d={LOGO_LEFT} />
           </svg>
         </div>
         <div className={s.openingRight}>
-          <svg viewBox="0 0 518 402" fill="currentColor">
+          <svg viewBox="337 0 181 402" fill="currentColor">
             <path d={LOGO_RIGHT} />
-          </svg>
-        </div>
-        <div className={s.openingWindow}>
-          <svg viewBox="0 0 518 402">
-            {LOGO_PANES.map(([x, y]) => (
-              <rect key={`${x}-${y}`} x={x} y={y} width="70" height="70" />
-            ))}
           </svg>
         </div>
       </div>

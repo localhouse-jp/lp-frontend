@@ -5,7 +5,8 @@ import Script from "next/script";
 import { ReactNode } from "react";
 import './globals.css';
 
-const plex = IBM_Plex_Sans_JP({ weight: ['400', '500', '600', '700'], preload: false, display: 'swap' });
+// 日本語は1つの太さごとに約100個の@font-faceが付き、最初の表示を遅らせるため、2つに絞る
+const plex = IBM_Plex_Sans_JP({ weight: ['400', '600'], preload: false, display: 'swap' });
 
 const title = "LOCALHOUSE ローカルハウス | IT系学生コミュニティ";
 const description = "自由と創造性を追求する、学生ITエンジニアのためのオープンコミュニティ";

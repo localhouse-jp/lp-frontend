@@ -36,7 +36,7 @@ export function Landing({ initialPosts }: { initialPosts: Posts }) {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
-    // 扉が開くのに合わせて、映像を頭から始める
+    // ロゴの窓に明かりがつくのに合わせて、映像を頭から始める
     const start = window.setTimeout(() => setPlaying(!reduced.matches), reduced.matches ? 0 : openingDelay())
     const onChange = () => reduced.matches && setPlaying(false)
     reduced.addEventListener("change", onChange)
