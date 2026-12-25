@@ -1009,44 +1009,61 @@ a.supporter:hover {
   inset: 0;
   z-index: 100;
   overflow: hidden;
-  visibility: hidden;
   pointer-events: none;
   color: #fff;
-  animation: openingShow 1.5s linear;
+}
+/* 映像が動き出すと html に data-ready が付き、窓が広がる */
+:global(html[data-ready]) .opening {
+  visibility: hidden;
+  transition: visibility 0s 1.15s;
 }
 .opening > div {
   position: absolute;
   background: #070c18;
   will-change: transform;
-  animation: 0.9s cubic-bezier(0.76, 0, 0.12, 1) 0.6s both;
+}
+:global(html[data-ready]) .opening > div {
+  animation: 0.9s cubic-bezier(0.76, 0, 0.12, 1) 0.2s both;
 }
 .opening .openingTop {
   inset: 0 0 auto;
   height: calc(50% - var(--u) * 194);
-  animation-name: openingTop;
 }
 .opening .openingBottom {
   inset: calc(50% - var(--u) * 37) 0 0;
-  animation-name: openingBottom;
 }
 .opening .openingLeft {
   inset: 0 auto 0 0;
   width: calc(50% - var(--u) * 78.5);
-  animation-name: openingLeft;
 }
 .opening .openingRight {
   inset: 0 0 0 auto;
   width: calc(50% - var(--u) * 78.5);
-  animation-name: openingRight;
 }
 .opening .openingBarX {
   inset: calc(50% - var(--u) * 124) 0 auto;
   height: calc(var(--u) * 17);
-  animation-name: openingBarX;
 }
 .opening .openingBarY {
   inset: 0 auto 0 calc(50% - var(--u) * 8.5);
   width: calc(var(--u) * 17);
+}
+:global(html[data-ready]) .opening .openingTop {
+  animation-name: openingTop;
+}
+:global(html[data-ready]) .opening .openingBottom {
+  animation-name: openingBottom;
+}
+:global(html[data-ready]) .opening .openingLeft {
+  animation-name: openingLeft;
+}
+:global(html[data-ready]) .opening .openingRight {
+  animation-name: openingRight;
+}
+:global(html[data-ready]) .opening .openingBarX {
+  animation-name: openingBarX;
+}
+:global(html[data-ready]) .opening .openingBarY {
   animation-name: openingBarY;
 }
 .opening svg {
@@ -1064,18 +1081,20 @@ a.supporter:hover {
 .opening .openingPane {
   width: calc(var(--u) * 80);
   height: calc(var(--u) * 80);
+  background: #ffd98a;
   will-change: opacity;
-  animation: openingPane 0.36s ease-out both;
+  animation: openingLight 1.6s ease-in-out infinite both;
+}
+:global(html[data-ready]) .opening .openingPane {
+  animation: openingPane 0.35s ease-out both;
 }
 .hero video {
   transform-origin: 50% calc(50svh - var(--u) * 115.5);
-  animation: openingVideo 0.9s cubic-bezier(0.76, 0, 0.12, 1) 0.6s both;
+  transform: scale(0.45);
 }
-@keyframes openingShow {
-  from,
-  to {
-    visibility: visible;
-  }
+:global(html[data-ready]) .hero video {
+  transform: none;
+  animation: openingVideo 0.9s cubic-bezier(0.76, 0, 0.12, 1) 0.2s both;
 }
 @keyframes openingTop {
   to {
@@ -1109,18 +1128,20 @@ a.supporter:hover {
     transform: scaleX(0);
   }
 }
-@keyframes openingPane {
-  0% {
-    opacity: 1;
+@keyframes openingLight {
+  0%,
+  80%,
+  to {
     background: #26304a;
   }
-  30% {
-    opacity: 1;
+  20%,
+  50% {
     background: #ffd98a;
   }
+}
+@keyframes openingPane {
   to {
     opacity: 0;
-    background: #ffd98a;
   }
 }
 @keyframes openingVideo {
@@ -1129,6 +1150,7 @@ a.supporter:hover {
   }
 }
 :global(html[data-opened]) .hero video {
+  transform: none;
   animation: none;
 }
 :global(html[data-opened]) .opening {
@@ -1176,7 +1198,8 @@ a.supporter:hover {
     display: none;
   }
   .hero video {
-    animation: none;
+    transform: none !important;
+    animation: none !important;
   }
   .roomTrack ul,
   .panelOpen,
