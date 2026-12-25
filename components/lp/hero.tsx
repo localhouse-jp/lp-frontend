@@ -28,7 +28,7 @@ export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
   }, [playing, onBlocked])
 
   return (
-    <section className={s.hero} aria-label="夜の通りを駆け抜け、明かりのついた家に飛び込む映像">
+    <section className={s.hero} aria-label="通りを駆け抜けて家の中をめぐり、街の上空から地球へ飛び出し、また通りへ戻る映像">
       <video
         ref={video}
         poster="/lp/film-poster.webp"
