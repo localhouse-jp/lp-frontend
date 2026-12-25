@@ -1,14 +1,34 @@
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
-import type { Metadata } from 'next';
-import Head from "next/head";
+import type { Metadata, Viewport } from 'next';
+import { IBM_Plex_Sans_JP } from 'next/font/google';
 import Script from "next/script";
 import { ReactNode } from "react";
 import './globals.css';
 
+// 日本語は1つの太さごとに約100個の@font-faceが付き、最初の表示を遅らせるため、2つに絞る
+const plex = IBM_Plex_Sans_JP({ weight: ['400', '600'], preload: false, display: 'swap' });
+
+const title = "LOCALHOUSE ローカルハウス | IT系学生コミュニティ";
+const description = "自由と創造性を追求する、学生ITエンジニアのためのオープンコミュニティ";
+
+// next/head は App Router では出力されないため、共有時の画像などはすべてここに書く
 export const metadata: Metadata = {
-  title: "LOCALHOUSE ローカルハウス | IT系学生コミュニティ",
-  description: "自由と創造性を追求する、学生ITエンジニアのためのオープンコミュニティ",
+  metadataBase: new URL("https://localhouse.jp"),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: "LOCALHOUSE",
+    url: "/",
+    title,
+    description,
+    images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "夜の通りに明かりを灯すLOCALHOUSEの家" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({
   children,
@@ -16,7 +36,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
       <Script
         id="ldjson"
         type="application/ld+json"
@@ -26,7 +46,7 @@ export default function RootLayout({
             "@type": "Organization",
             "name": "LOCALHOUSE",
             "url": "https://localhouse.jp",
-            "description": "自由と創造性を追求する、学生ITエンジニアのためのオープンコミュニティ",
+            "description": description,
             "logo": "https://localhouse.jp/favicon.ico",
           }),
         }}
@@ -38,27 +58,8 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PWK8KZ9P');`}
       </Script>
-      <Head>
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.ico" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
-        <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" />
-        <meta property="og:locale" content="ja_JP" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="LOCALHOUSE ローカルハウス | IT系学生コミュニティ" />
-        <meta name="description" content="自由と創造性を追求する、学生ITエンジニアのためのオープンコミュニティ" />
-        <meta property="og:url" content="https://localhouse.jp" />
-        {/* いつか追加 */}
-        <meta property="og:image" content="https://localhouse.jp/ogp.png" />
-        <meta property="og:site_title" content="LOCALHOUSE" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-      </Head>
       <body
-        className={`antialiased`}
+        className={`${plex.className} antialiased`}
       >
         <GoogleTagManager gtmId={"GTM-PWK8KZ9P"} />
         <GoogleAnalytics />
