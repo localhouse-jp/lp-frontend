@@ -63,12 +63,34 @@ export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
 
   return (
     <section className={s.hero} aria-label="夜の通りを駆け抜け、明かりのついた家に飛び込む映像">
-      <video ref={video} src="/lp/film.mp4" poster="/lp/film-poster.webp" muted loop playsInline preload="auto" aria-hidden />
+      <video
+        ref={video}
+        src="/lp/film.mp4"
+        poster="/lp/film-poster.webp"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+      />
       <span ref={clock} className={s.clock} aria-hidden="true">
         03:00
       </span>
-      <button type="button" className={s.playButton} aria-label={playing ? "動きを止める" : "動かす"} onClick={onToggle}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2">
+      <button
+        type="button"
+        className={s.playButton}
+        aria-label={playing ? "動きを止める" : "動かす"}
+        onClick={onToggle}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          width="26"
+          height="26"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+        >
           <path d={playing ? "M9 6V18M15 6V18" : "M9 6L18 12L9 18Z"} />
         </svg>
       </button>

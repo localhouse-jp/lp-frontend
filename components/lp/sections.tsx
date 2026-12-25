@@ -1,4 +1,4 @@
-import { FAQ, LINKS } from "@/lib/site"
+import { FAQ, GOLD_SPONSOR, LINKS, SUPPORTERS } from "@/lib/site"
 import { Arrow } from "./icons"
 import s from "./lp.module.css"
 import { Reveal } from "./reveal"
@@ -30,6 +30,36 @@ export function AroundTheClock() {
           <img src={`/lp/house-${time}.webp`} alt="" className={s.cover} loading="lazy" />
         </div>
       ))}
+    </section>
+  )
+}
+
+export function Sponsors() {
+  return (
+    <section id="sponsors" className={s.sponsors}>
+      <Reveal as="h2" effect="wipe">
+        スポンサー
+      </Reveal>
+      <div className={s.sponsorGrid}>
+        <a className={s.sponsorGold} href={GOLD_SPONSOR.href} target="_blank" rel="noopener noreferrer">
+          <img src={GOLD_SPONSOR.logo} alt={GOLD_SPONSOR.name} />
+        </a>
+        {SUPPORTERS.map(({ name, href }) =>
+          href ? (
+            <a key={name} className={s.supporter} href={href} target="_blank" rel="noopener noreferrer">
+              {name}
+            </a>
+          ) : (
+            <span key={name} className={s.supporter}>
+              {name}
+            </span>
+          ),
+        )}
+        <a className={s.button} href={LINKS.donate} target="_blank" rel="noopener noreferrer">
+          支援する
+          <Arrow external />
+        </a>
+      </div>
     </section>
   )
 }
@@ -78,7 +108,16 @@ export function Faq() {
           <details key={q}>
             <summary>
               {q}
-              <svg className={s.plus} aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#b3200f" strokeWidth="1.8">
+              <svg
+                className={s.plus}
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="#b3200f"
+                strokeWidth="1.8"
+              >
                 <path d="M12 5V19M5 12H19" />
               </svg>
             </summary>

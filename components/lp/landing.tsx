@@ -6,7 +6,7 @@ import { Hero } from "./hero"
 import { Members } from "./members"
 import { News } from "./news"
 import { Opening, openingDelay } from "./opening"
-import { Access, AroundTheClock, Door, Faq, Motto } from "./sections"
+import { Access, AroundTheClock, Door, Faq, Motto, Sponsors } from "./sections"
 import { Shell } from "./shell"
 import { Space } from "./space"
 import { Works } from "./works"
@@ -51,7 +51,7 @@ export function Landing({ initialPosts }: { initialPosts: Posts }) {
   return (
     <>
       <Opening />
-      <Shell paused={!playing}>
+      <Shell overlayHeader paused={!playing}>
         <main>
           <h1 className="sr-only">LOCALHOUSE ローカルハウス IT系学生コミュニティ</h1>
           <Hero playing={playing} onToggle={toggle} onBlocked={stop} />
@@ -61,6 +61,7 @@ export function Landing({ initialPosts }: { initialPosts: Posts }) {
           <AroundTheClock />
           <News posts={posts} loading={loading} />
           <Members />
+          <Sponsors />
           <Access />
           <Faq />
           <Door />

@@ -21,12 +21,7 @@ export function Works({ posts, loading }: { posts: Post[]; loading: boolean }) {
             <a key={post.id} className={s.work} href={post.link} target="_blank" rel="noopener noreferrer">
               <Reveal effect="panel" className={s.photo} style={{ background: custom?.background }}>
                 {src && (
-                  <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    className={custom?.fit === "contain" ? s.contain : s.cover}
-                  />
+                  <img src={src} alt="" loading="lazy" className={custom?.fit === "contain" ? s.contain : s.cover} />
                 )}
               </Reveal>
               <div className={s.workText}>

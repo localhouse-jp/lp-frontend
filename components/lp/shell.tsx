@@ -1,17 +1,32 @@
 "use client"
 
 import Link from "next/link"
-import { useRef, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LINKS, NAV } from "@/lib/site"
 import { Arrow, Logo } from "./icons"
 import s from "./lp.module.css"
 
-export function Header() {
+// overlay: 1枚目の映像に重ね、スクロールしたら白い帯にする
+function useAtTop() {
+  const [atTop, setAtTop] = useState(true)
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 40)
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+  return atTop
+}
+
+export function Header({ overlay = false }: { overlay?: boolean }) {
+  const atTop = useAtTop()
   const menu = useRef<HTMLDetailsElement>(null)
   const close = () => menu.current?.removeAttribute("open")
 
   return (
-    <header className={s.header}>
+    <header
+      className={[s.header, overlay && s.headerOverlay, overlay && atTop && s.headerClear].filter(Boolean).join(" ")}
+    >
       <Link className={s.logo} href="/" aria-label="LOCALHOUSE">
         <Logo />
         LOCALHOUSE
@@ -29,7 +44,15 @@ export function Header() {
         </a>
         <details className={s.menu} ref={menu}>
           <summary aria-label="メニュー">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
               <path d="M3 8H21M3 16H21" />
             </svg>
           </summary>
@@ -94,10 +117,16 @@ export function Footer() {
   )
 }
 
-export function Shell({ children, paused = false }: { children: ReactNode; paused?: boolean }) {
+interface ShellProps {
+  children: ReactNode
+  overlayHeader?: boolean
+  paused?: boolean
+}
+
+export function Shell({ children, overlayHeader = false, paused = false }: ShellProps) {
   return (
     <div className={`${s.root} ${paused ? s.paused : ""}`}>
-      <Header />
+      <Header overlay={overlayHeader} />
       {children}
       <Footer />
     </div>

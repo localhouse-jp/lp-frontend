@@ -66,8 +66,27 @@
   justify-content: space-between;
   height: 80px;
   padding-left: 40px;
+  color: #1a1a1a;
   background: #fff;
+  transition:
+    background 0.3s,
+    color 0.3s;
 }
+/* 1枚目の映像に重ねるとき。スクロールすると白い帯に戻る */
+.headerOverlay {
+  margin-bottom: -80px;
+}
+.headerClear:not(:has(details[open])) {
+  color: #fff;
+  background: transparent;
+}
+.headerClear:not(:has(details[open])) .nav a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 2px;
+}
+
 .headerRight {
   display: flex;
   align-items: center;
@@ -157,11 +176,21 @@
 }
 .hero {
   position: relative;
-  height: 720px;
+  height: 100svh;
+  min-height: 640px;
   overflow: hidden;
   background: #0c1a30;
   color: #fff;
 }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200px;
+  background: linear-gradient(rgb(8 14 28/0.6), transparent);
+  pointer-events: none;
+}
+
 .hero video {
   position: absolute;
   inset: 0;
@@ -182,7 +211,7 @@
 .playButton {
   position: absolute;
   right: 40px;
-  bottom: 36px;
+  bottom: 128px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,14 +236,16 @@
 }
 .motto {
   position: relative;
-  padding: 96px 40px;
+  z-index: 2;
+  margin: -96px 0 0 34%;
+  padding: 72px 40px 76px 56px;
   background: #b3200f;
   color: #fff;
 }
 .motto p {
   position: relative;
   z-index: 2;
-  font-size: 64px;
+  font-size: min(64px, 4.4vw);
   line-height: 1.35;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -433,6 +464,19 @@
   min-height: 60px;
   border-bottom: 1px solid #d6d6d6;
 }
+.newsRow {
+  position: relative;
+}
+.newsRow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 104px;
+  height: 1px;
+  background: #1a1a1a;
+}
+
 .newsRow time {
   font-size: 15px;
   color: #5c5c5c;
@@ -455,6 +499,9 @@
 }
 .newsRow:last-child {
   border-bottom: 0;
+}
+.newsRow:last-child::after {
+  content: none;
 }
 .button {
   display: flex;
@@ -502,38 +549,6 @@
   font-size: 15px;
   color: #5c5c5c;
 }
-.sponsors {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 300px;
-  margin-top: 32px;
-  border: 1px solid #d6d6d6;
-}
-.sponsors ul {
-  display: contents;
-}
-.sponsors li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 96px;
-  border-right: 1px solid #d6d6d6;
-  font-size: 17px;
-  font-weight: 600;
-}
-.sponsors li img {
-  width: 70%;
-  height: auto;
-}
-.sponsors li a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-.sponsors li a:hover {
-  color: #b3200f;
-}
 .avatars {
   display: flex;
   flex-wrap: wrap;
@@ -546,20 +561,61 @@
   border-radius: 50%;
   object-fit: cover;
 }
-.sponsors .button {
+.sponsors {
+  padding: 80px 40px;
+  background: #edebe7;
+}
+.sponsors h2 {
+  margin-bottom: 32px;
+}
+.sponsorGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+}
+.sponsorGold {
+  grid-column: span 6;
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  background: #fff;
+}
+.sponsorGold img {
+  width: 58%;
+  height: auto;
+}
+.supporter {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  background: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+a.supporter:hover {
+  color: #b3200f;
+}
+.sponsorGrid .button {
+  grid-column: span 6;
   width: auto;
   height: auto;
-  min-height: 72px;
+  min-height: 119px;
+  padding: 0 32px 0 36px;
+  font-size: 20px;
 }
 .access {
   position: relative;
-  padding: 0 0 72px;
+  padding: 88px 0 72px;
 }
 .access::before {
   content: "";
   position: absolute;
   right: 0;
-  top: 64px;
+  top: 152px;
   width: 62%;
   bottom: 0;
   background: #edebe7;
@@ -956,6 +1012,12 @@
   }
 }
 @media (max-width: 1100px) {
+  .clock {
+    bottom: 112px;
+  }
+  .motto {
+    margin-left: 20%;
+  }
   .nav {
     display: none;
   }
@@ -963,25 +1025,19 @@
     display: block;
   }
   .motto p {
-    font-size: 5.8vw;
+    font-size: 5vw;
   }
   .faq h2 {
     font-size: 4.6vw;
   }
-  .sponsors {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .sponsors li {
-    font-size: 15px;
-  }
-  .sponsors li:nth-child(4) {
-    border-right: 0;
-  }
-  .sponsors .button {
-    grid-column: 1/-1;
-  }
 }
 @media (max-width: 760px) {
+  .headerOverlay {
+    margin-bottom: -64px;
+  }
+  .newsRow::after {
+    width: 84px;
+  }
   .root [id] {
     scroll-margin-top: 64px;
   }
@@ -996,24 +1052,27 @@
     width: 112px;
   }
   .hero {
-    height: 600px;
+    height: 100svh;
+    min-height: 560px;
+    max-height: 760px;
   }
   .clock {
     left: 18px;
-    bottom: 16px;
+    bottom: 56px;
     font-size: 84px;
   }
   .playButton {
     right: 20px;
-    bottom: 24px;
+    bottom: 64px;
     width: 48px;
     height: 48px;
   }
   .motto {
-    padding: 56px 20px;
+    margin: -40px 0 0 20px;
+    padding: 44px 20px 48px 24px;
   }
   .motto p {
-    font-size: 27px;
+    font-size: min(6.6vw, 30px);
   }
   .day {
     height: 300px;
@@ -1131,26 +1190,11 @@
   .memberGrid b {
     font-size: 17px;
   }
-  .sponsors {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 40px;
-  }
-  .sponsors li {
-    height: 88px;
-    font-size: 15px;
-    border-bottom: 1px solid #d6d6d6;
-  }
-  .sponsors li:nth-child(2n) {
-    border-right: 0;
-  }
-  .sponsors .button {
-    grid-column: 1/-1;
-  }
   .access {
-    padding: 0 0 64px;
+    padding: 72px 0 64px;
   }
   .access::before {
-    top: 40px;
+    top: 112px;
   }
   .accessPhoto {
     margin-right: 20px;
@@ -1219,5 +1263,31 @@
   }
   .footerLinks a {
     min-height: 44px;
+  }
+  .sponsors {
+    padding: 72px 0 64px;
+  }
+  .sponsors h2 {
+    margin: 0 20px 28px;
+  }
+  .sponsorGrid {
+    margin-left: 20px;
+  }
+  .sponsorGold {
+    grid-column: 1/-1;
+    grid-row: auto;
+    min-height: 180px;
+  }
+  .supporter {
+    grid-column: span 4;
+    min-height: 96px;
+    font-size: 14px;
+  }
+  .sponsorGrid .button {
+    grid-column: 1/-1;
+    min-height: 80px;
+    margin: 0;
+    padding: 0 20px 0 24px;
+    font-size: 17px;
   }
 }

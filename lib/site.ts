@@ -16,6 +16,7 @@ export const NAV = [
   { text: "作品", href: "/#works" },
   { text: "お知らせ", href: "/#news" },
   { text: "メンバー", href: "/#members" },
+  { text: "スポンサー", href: "/#sponsors" },
   { text: "アクセス", href: "/#access" },
 ]
 
@@ -57,8 +58,13 @@ export const MEMBERS = [
   { name: "その他", affiliation: "計53人" },
 ]
 
-export const SPONSORS = [
-  { name: "タスキホールディングス", logo: "/lp/tasuki.svg", href: "https://tasuki-holdings.co.jp/" },
+export const GOLD_SPONSOR = {
+  name: "タスキホールディングス",
+  logo: "/lp/tasuki.svg",
+  href: "https://tasuki-holdings.co.jp/",
+}
+
+export const SUPPORTERS: Array<{ name: string; href?: string }> = [
   { name: "HIROSSY", href: "https://x.com/hirossy" },
   { name: "ひろせファーム", href: "http://hirose-f.com/" },
   { name: "加藤 翔" },
