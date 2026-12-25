@@ -1,7 +1,11 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { chooseQuality, filmSource, lower } from "./film-quality"
 import s from "./lp.module.css"
+
+// 映像がこの時間(ミリ秒)止まったままなら、軽い版に切り替える
+const STALL_LIMIT = 2500
 
 interface HeroProps {
   playing: boolean
@@ -11,6 +15,39 @@ interface HeroProps {
 
 export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
   const video = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const element = video.current
+    if (!element) return
+    let quality = chooseQuality()
+    let timer: number | undefined
+    element.src = filmSource(quality)
+
+    const clear = () => window.clearTimeout(timer)
+    const watch = () => {
+      clear()
+      timer = window.setTimeout(() => {
+        const next = lower(quality)
+        if (!next || element.paused || document.hidden) return
+        const time = element.currentTime
+        quality = next
+        element.src = filmSource(next)
+        element.currentTime = time
+        element.play().catch(() => {})
+        watch()
+      }, STALL_LIMIT)
+    }
+
+    element.addEventListener("waiting", watch)
+    element.addEventListener("playing", clear)
+    element.addEventListener("pause", clear)
+    return () => {
+      clear()
+      element.removeEventListener("waiting", watch)
+      element.removeEventListener("playing", clear)
+      element.removeEventListener("pause", clear)
+    }
+  }, [])
 
   useEffect(() => {
     const element = video.current
@@ -37,11 +74,7 @@ export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
         playsInline
         preload="auto"
         aria-hidden
-      >
-        {/* スマホには中央だけを縦長に切り出した軽い版を渡す */}
-        <source src="/lp/film-sp.mp4" type="video/mp4" media="(max-width: 760px)" />
-        <source src="/lp/film.mp4" type="video/mp4" />
-      </video>
+      />
       <button
         type="button"
         className={s.playButton}
