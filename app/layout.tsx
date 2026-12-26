@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     url: "/",
     title,
     description,
-    images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "夜の通りに明かりを灯すLOCALHOUSEの家" }],
+    images: [{ url: "/ogp.jpg", width: 1200, height: 630, alt: "夜に明かりが灯るLOCALHOUSEの家の断面。各部屋にパソコンや3Dプリンターが並び、猫がいる" }],
   },
   twitter: { card: "summary_large_image" },
 };
