@@ -321,24 +321,24 @@
   opacity: 0;
 }
 .catRoof {
-  width: 10%;
-  left: 61.5%;
-  top: 0.6%;
+  width: 9.7%;
+  left: 60.5%;
+  top: 2.2%;
   clip-path: polygon(0 -60%, 100% -60%, 100% 103%, 0 66%);
 }
 .catRide {
-  width: 10.2%;
-  left: 9%;
-  top: 43.2%;
+  width: 9.9%;
+  left: 9.6%;
+  top: 43.6%;
   animation: ride 19s ease-in-out infinite;
 }
 .catRide .catTurn {
   animation: rideTurn 19s linear infinite;
 }
 .catWalk {
-  width: 10.6%;
+  width: 10.3%;
   left: 23.4%;
-  top: 77%;
+  top: 76.3%;
   animation: walk 20s linear infinite;
 }
 .catWalk .catTurn {
@@ -352,9 +352,10 @@
   animation: sitting 20s linear infinite;
 }
 .catSleep {
-  width: 9.6%;
-  left: 67.2%;
-  top: 72.4%;
+  width: 8.4%;
+  left: 67.9%;
+  top: 73.6%;
+  clip-path: inset(-60% 19.5% 0 19.1%);
 }
 .catSleep .spriteLit {
   filter: brightness(0.72) contrast(1.2);
