@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { chooseQuality, filmSource, lower } from "./film-quality"
 import s from "./lp.module.css"
+import { openWindow } from "./opening"
 
 // 映像がこの時間(ミリ秒)止まったままなら、軽い版に切り替える
 const STALL_LIMIT = 2500
@@ -40,11 +41,13 @@ export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
 
     element.addEventListener("waiting", watch)
     element.addEventListener("playing", clear)
+    element.addEventListener("playing", openWindow)
     element.addEventListener("pause", clear)
     return () => {
       clear()
       element.removeEventListener("waiting", watch)
       element.removeEventListener("playing", clear)
+      element.removeEventListener("playing", openWindow)
       element.removeEventListener("pause", clear)
     }
   }, [])
@@ -60,7 +63,9 @@ export function Hero({ playing, onToggle, onBlocked }: HeroProps) {
     // React は muted 属性を出力しないことがあり、付いていないと自動再生が止められる
     element.muted = true
     element.play().catch((error: DOMException) => {
-      if (error.name !== "AbortError") onBlocked()
+      if (error.name === "AbortError") return
+      openWindow()
+      onBlocked()
     })
   }, [playing, onBlocked])
 

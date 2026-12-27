@@ -31,12 +31,12 @@ export const ROOMS = [
 
 // 断面図の上での各部屋の位置(%)。lightOrder はスクロールで現れたときに明かりがつく順番
 export const CUTAWAY_ROOMS = [
-  { name: "もくもくルーム", left: 8.571, top: 24.229, width: 26.714, height: 30.857, lightOrder: 4 },
-  { name: "納戸", left: 36.143, top: 24.229, width: 27, height: 30.857, lightOrder: 3 },
-  { name: "デスクの部屋", left: 63.857, top: 24.229, width: 20.071, height: 30.857, lightOrder: 5 },
-  { name: "洗面とシャワー", left: 8.571, top: 57.829, width: 13.643, height: 31.657, lightOrder: 2 },
-  { name: "LDK", left: 23, top: 57.829, width: 33.214, height: 31.657, lightOrder: 1 },
-  { name: "和室と玄関", left: 57, top: 57.829, width: 26.929, height: 31.657, lightOrder: 0 },
+  { name: "もくもくルーム", left: 9.063, top: 25.357, width: 25.937, height: 29.714, lightOrder: 4 },
+  { name: "納戸", left: 35.804, top: 25.357, width: 26.205, height: 29.714, lightOrder: 3 },
+  { name: "デスクの部屋", left: 62.634, top: 25.357, width: 19.33, height: 29.714, lightOrder: 5 },
+  { name: "洗面とシャワー", left: 9.063, top: 57.857, width: 12.679, height: 30.714, lightOrder: 2 },
+  { name: "LDK", left: 22.545, top: 57.857, width: 40.313, height: 30.714, lightOrder: 1 },
+  { name: "和室と玄関", left: 63.705, top: 57.857, width: 26, height: 33.6, lightOrder: 0 },
 ]
 
 // 作品記事のうち、専用の画像を用意したもの(キーはWordPressの記事ID)。無い記事はアイキャッチ画像を使う
