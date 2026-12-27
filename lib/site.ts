@@ -1,3 +1,10 @@
+export const SITE = {
+  url: "https://localhouse.jp",
+  title: "LOCALHOUSE（ローカルハウス）| 東大阪の学生ITエンジニアコミュニティ",
+  description:
+    "LOCALHOUSE（ローカルハウス）は、大阪府東大阪市、近畿大学の近くにある学生ITエンジニアのためのコミュニティスペースです。24時間365日、学生は無料。3DプリンターやゲーミングPC、サーバー、シャワー、仮眠スペースを備えています。見学予約受付中。",
+}
+
 export const LINKS = {
   visit: "https://forms.gle/dYPewmnqoh7Z7BdE8",
   join: "https://forms.gle/mqfjzmtAiQnug1qg6",
@@ -12,6 +19,7 @@ export const LINKS = {
 }
 
 export const NAV = [
+  { text: "LOCALHOUSEとは", href: "/about" },
   { text: "施設", href: "/#space" },
   { text: "作品", href: "/#works" },
   { text: "お知らせ", href: "/#news" },

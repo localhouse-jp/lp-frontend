@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react"
 import { fetchAllPosts, type Posts } from "@/lib/blog"
 import { AroundTheClock } from "./around-the-clock"
 import { Hero } from "./hero"
+import { Intro } from "./intro"
 import { Members } from "./members"
 import { News } from "./news"
 import { Opening, openingDelay } from "./opening"
@@ -54,9 +55,10 @@ export function Landing({ initialPosts }: { initialPosts: Posts }) {
       <Opening />
       <Shell overlayHeader paused={!playing}>
         <main>
-          <h1 className="sr-only">LOCALHOUSE ローカルハウス IT系学生コミュニティ</h1>
+          <h1 className="sr-only">LOCALHOUSE ローカルハウス 東大阪の学生ITエンジニアコミュニティ</h1>
           <Hero playing={playing} onToggle={toggle} onBlocked={stop} />
           <Space />
+          <Intro />
           <Works posts={posts.projects} loading={loading} />
           <AroundTheClock />
           <News posts={posts} loading={loading} />

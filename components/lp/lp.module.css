@@ -501,6 +501,23 @@
     transform: translateX(-50%);
   }
 }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 96px 40px 0;
+}
+.intro h2 {
+  font-size: 44px;
+  line-height: 1.35;
+}
+.intro p {
+  font-size: 18px;
+  line-height: 2;
+}
+.intro .button {
+  margin-top: 28px;
+}
 .works {
   padding: 96px 0 0;
 }
@@ -1182,6 +1199,44 @@ a.supporter:hover {
   line-height: 1.9;
   white-space: pre-line;
 }
+.about h2 {
+  font-size: 32px;
+}
+.about section {
+  padding: 40px 0;
+}
+.about section > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 28px;
+}
+.about h3 {
+  margin-top: 20px;
+}
+.about section p + p,
+.about section p + ul,
+.about section ul + p {
+  margin-top: 16px;
+}
+.about section ul {
+  padding-left: 1.4em;
+  line-height: 1.9;
+  list-style: disc;
+}
+.about section :is(p, li) a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.about section :is(p, li) a:hover {
+  color: #b3200f;
+}
+.aboutLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
 @media (prefers-reduced-motion: reduce) {
   .cat,
   .catTurn,
@@ -1297,6 +1352,19 @@ a.supporter:hover {
     top: calc(100svh - 72px);
     width: 48px;
     height: 48px;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 72px 20px 0;
+  }
+  .intro h2 {
+    font-size: 30px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .about h2 {
+    font-size: 24px;
   }
   .day {
     height: 300px;

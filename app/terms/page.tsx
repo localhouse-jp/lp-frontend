@@ -1,7 +1,11 @@
-import type { Metadata } from "next"
 import { LegalPage } from "@/components/lp/shell"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = { title: "利用規約 | LOCALHOUSE" }
+export const metadata = pageMetadata({
+  path: "/terms",
+  title: "利用規約 | LOCALHOUSE",
+  description: "LOCALHOUSE（ローカルハウス）の利用規約。利用登録、禁止事項、サービスの停止、免責事項などについて。",
+})
 
 const SECTIONS = [
   {
