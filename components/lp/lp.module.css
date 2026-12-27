@@ -1766,3 +1766,17 @@ a.supporter:hover {
     font-size: 17px;
   }
 }
+/* 幅の狭いスマホで、ロゴと見学予約とメニューが重ならずに収まるようにする */
+@media (max-width: 389px) {
+  .header .logo {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .reserve {
+    width: 84px;
+    font-size: 14px;
+  }
+  .menu summary {
+    width: 52px;
+  }
+}
