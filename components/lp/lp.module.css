@@ -504,19 +504,26 @@
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 24px;
-  padding: 96px 40px 0;
+  gap: 40px 24px;
+  padding: 120px 40px 24px;
 }
 .intro h2 {
-  font-size: 44px;
-  line-height: 1.35;
+  grid-column: 1/-1;
+  font-size: min(88px, 6.8vw);
+}
+.phrase {
+  display: inline-block;
+}
+.intro > div {
+  grid-column: 2;
 }
 .intro p {
+  max-width: 640px;
   font-size: 18px;
   line-height: 2;
 }
 .intro .button {
-  margin-top: 28px;
+  margin-top: 32px;
 }
 .works {
   padding: 96px 0 0;
@@ -1199,43 +1206,142 @@ a.supporter:hover {
   line-height: 1.9;
   white-space: pre-line;
 }
-.about h2 {
-  font-size: 32px;
+.aboutHero {
+  position: relative;
+  height: 84svh;
+  min-height: 560px;
+  max-height: 860px;
+  overflow: hidden;
+  background: #0c1a30;
+  color: #fff;
 }
-.about section {
-  padding: 40px 0;
+.aboutHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(8 14 28/0.6), transparent 200px, transparent 50%, rgb(8 14 28/0.75));
 }
-.about section > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: 28px;
+.aboutHero h1 {
+  position: absolute;
+  z-index: 1;
+  left: 40px;
+  bottom: 40px;
+  margin: 0;
+  font-size: min(112px, 8vw);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
-.about h3 {
-  margin-top: 20px;
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 96px 40px;
 }
-.about section p + p,
-.about section p + ul,
-.about section ul + p {
-  margin-top: 16px;
+.lead h2 {
+  font-size: min(56px, 4vw);
+  line-height: 1.3;
 }
-.about section ul {
-  padding-left: 1.4em;
+.lead div {
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 2;
+}
+.lead p + p {
+  margin-top: 24px;
+}
+.equipment > h2 {
+  padding: 0 40px 32px;
+}
+/* 写真と説明を、1段ごとに左右入れ替えて並べる */
+.equipmentRow {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  background: linear-gradient(#edebe7, #edebe7) right bottom / 72% 68% no-repeat;
+}
+.equipmentRow:nth-of-type(even) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  background-position: left bottom;
+}
+.equipmentRow:nth-of-type(even) .equipmentPhoto {
+  order: 1;
+}
+.equipmentPhoto {
+  height: 520px;
+}
+.equipmentText {
+  padding: 40px;
+}
+.equipmentText h3 {
+  font-size: min(32px, 2.8vw);
+  line-height: 1.4;
+}
+.equipmentText p {
+  max-width: 440px;
+  margin-top: 12px;
   line-height: 1.9;
-  list-style: disc;
 }
-.about section :is(p, li) a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.terms {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 112px 40px;
 }
-.about section :is(p, li) a:hover {
+.terms h2,
+.results h2 {
+  font-size: min(88px, 6vw);
+}
+.terms dl > div {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #1a1a1a;
+  font-size: 17px;
+}
+.terms dl > div:last-child {
+  border-bottom: 1px solid #1a1a1a;
+}
+.terms dt {
+  font-weight: 600;
+}
+.results {
+  padding: 80px 40px;
+  background: #edebe7;
+}
+.results h2 {
+  margin-bottom: 32px;
+}
+.resultList {
+  margin-left: 120px;
+  padding: 10px 40px 14px;
+  background: #fff;
+}
+.resultRow {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 24px;
+  gap: 24px;
+  align-items: center;
+  min-height: 88px;
+  border-bottom: 1px solid #d6d6d6;
+}
+.resultRow:last-child {
+  border-bottom: 0;
+}
+.resultRow b {
+  font-size: 20px;
+  line-height: 1.5;
+}
+.resultRow span {
+  font-size: 16px;
+  color: #5c5c5c;
+}
+.resultRow:hover b {
   color: #b3200f;
 }
-.aboutLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 28px;
+.results .button {
+  margin: 32px 0 0 auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .cat,
@@ -1355,16 +1461,87 @@ a.supporter:hover {
   }
   .intro {
     grid-template-columns: minmax(0, 1fr);
-    padding: 72px 20px 0;
+    gap: 28px;
+    padding: 80px 20px 8px;
   }
   .intro h2 {
-    font-size: 30px;
+    font-size: min(52px, 10.6vw);
+    line-height: 1.25;
   }
-  .intro p {
+  .intro > div {
+    grid-column: 1;
+  }
+  .intro p,
+  .lead div {
     font-size: 16px;
   }
-  .about h2 {
+  .aboutHero {
+    height: 74svh;
+    min-height: 460px;
+  }
+  .aboutHero h1 {
+    left: 20px;
+    bottom: 28px;
+    font-size: min(64px, 10vw);
+  }
+  .lead,
+  .terms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 72px 20px;
+  }
+  .lead h2 {
+    font-size: min(40px, 8vw);
+  }
+  .equipment > h2 {
+    padding: 0 20px 28px;
+  }
+  .equipmentRow,
+  .equipmentRow:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+    background-size: 100% 60%;
+  }
+  .equipmentRow:nth-of-type(even) .equipmentPhoto {
+    order: 0;
+    margin: 0 0 0 20px;
+  }
+  .equipmentPhoto {
+    height: 260px;
+    margin-right: 20px;
+  }
+  .equipmentText {
+    padding: 24px 20px 48px;
+  }
+  .equipmentText h3 {
     font-size: 24px;
+  }
+  .terms h2,
+  .results h2 {
+    font-size: min(52px, 10.6vw);
+  }
+  .terms dl > div {
+    grid-template-columns: 116px minmax(0, 1fr);
+    font-size: 16px;
+  }
+  .results {
+    padding: 72px 20px;
+  }
+  .resultList {
+    margin-left: 0;
+    padding: 6px 20px;
+  }
+  .resultRow {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 4px 16px;
+    padding: 18px 0;
+  }
+  .resultRow span {
+    grid-column: 1;
+    font-size: 15px;
+  }
+  .resultRow .arrow {
+    grid-column: 2;
+    grid-row: 1/3;
   }
   .day {
     height: 300px;
