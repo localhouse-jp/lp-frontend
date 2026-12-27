@@ -502,25 +502,31 @@
   }
 }
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 24px;
-  padding: 96px 40px 0;
+  margin-top: 72px;
+  padding: 80px 40px;
+  background: #edebe7;
 }
 .intro h2 {
-  font-size: min(56px, 4.4vw);
-  line-height: 1.25;
+  margin-bottom: 32px;
+  font-size: min(88px, 10vw);
 }
-.phrase {
-  display: inline-block;
+.introCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  margin-left: 120px;
+  background: #fff;
 }
-.intro p {
-  max-width: 640px;
+.introCard p {
+  padding: 44px 56px 44px 40px;
   font-size: 18px;
   line-height: 2;
 }
-.intro .button {
-  margin-top: 32px;
+.introCard .button {
+  width: 100%;
+  height: 100%;
+}
+.phrase {
+  display: inline-block;
 }
 .works {
   padding: 96px 0 0;
@@ -1416,6 +1422,10 @@ a.supporter:hover {
   color: #fff;
 }
 @media (max-width: 1100px) {
+  .introCard {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    margin-left: 0;
+  }
   .nav {
     display: none;
   }
@@ -1457,14 +1467,20 @@ a.supporter:hover {
     height: 48px;
   }
   .intro {
+    margin-top: 56px;
+    padding: 72px 20px;
+  }
+  .introCard {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 72px 20px 0;
+    margin-left: 0;
   }
-  .intro h2 {
-    font-size: min(40px, 10vw);
+  .introCard p {
+    padding: 28px 20px;
+    font-size: 16px;
   }
-  .intro p,
+  .introCard .button {
+    height: 72px;
+  }
   .lead div {
     font-size: 16px;
   }
