@@ -71,7 +71,7 @@ export function Space() {
           {[false, true].flatMap((copy) =>
             ROOMS.map((room) => (
               <li key={`${room.name}-${copy}`} aria-hidden={copy || undefined}>
-                <img src={room.image} alt="" className={s.cover} loading="lazy" />
+                <img src={room.image} alt={copy ? "" : `LOCALHOUSEの${room.name}`} className={s.cover} loading="lazy" />
                 <p>
                   <b>{room.name}</b>
                   {room.note}
