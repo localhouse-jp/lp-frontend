@@ -57,8 +57,8 @@ export function Landing({ initialPosts }: { initialPosts: Posts }) {
         <main>
           <h1 className="sr-only">LOCALHOUSE ローカルハウス 東大阪の学生ITエンジニアコミュニティ</h1>
           <Hero playing={playing} onToggle={toggle} onBlocked={stop} />
-          <Space />
           <Intro />
+          <Space />
           <Works posts={posts.projects} loading={loading} />
           <AroundTheClock />
           <News posts={posts} loading={loading} />

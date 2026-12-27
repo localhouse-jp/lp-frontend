@@ -502,22 +502,13 @@
   }
 }
 .intro {
-  margin-top: 72px;
-  padding: 80px 40px;
-  background: #edebe7;
+  padding: 112px 40px 32px;
 }
-.intro h2 {
-  margin-bottom: 32px;
-  font-size: min(88px, 10vw);
-}
-.introText {
-  max-width: 960px;
-  margin-left: 120px;
-}
-.introText p {
-  font-size: 24px;
-  line-height: 1.9;
-  text-wrap: pretty;
+.intro p {
+  max-width: 1080px;
+  font-size: min(32px, 3vw);
+  line-height: 1.75;
+  font-weight: 600;
 }
 .introLink {
   display: inline-flex;
@@ -1430,9 +1421,6 @@ a.supporter:hover {
   color: #fff;
 }
 @media (max-width: 1100px) {
-  .introText {
-    margin-left: 0;
-  }
   .nav {
     display: none;
   }
@@ -1474,11 +1462,10 @@ a.supporter:hover {
     height: 48px;
   }
   .intro {
-    margin-top: 56px;
-    padding: 72px 20px;
+    padding: 64px 20px 0;
   }
-  .introText p {
-    font-size: 17px;
+  .intro p {
+    font-size: min(20px, 4.8vw);
   }
   .introLink {
     margin-top: 12px;
